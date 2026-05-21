@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Program": {
+      "title": "Program",
+      "description": "A travel program or limo service offer",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "supplier": { "type": "string" },
+        "category": { "type": "string", "enum": ["عمرة", "سياحة داخلية", "ليموزين"] },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "commission": { "type": "number" },
+        "netCost": { "type": "number" }
+      },
+      "required": ["nameAr", "category", "price", "status"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A customer booking for a program",
+      "type": "object",
+      "properties": {
+        "client": { "type": "string" },
+        "program": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "confirmed", "pending", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["client", "program", "amount", "status"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "A business partner providing services",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "commercialRecord": { "type": "string" },
+        "taxId": { "type": "string" },
+        "serviceTypes": { "type": "array", "items": { "type": "string" } },
+        "governorate": { "type": "string" },
+        "area": { "type": "string" },
+        "managerName": { "type": "string" },
+        "detailedAddress": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "emergencyPhone": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountHolder": { "type": "string" },
+        "iban": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "A travel customer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "governorate": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone"]
+    },
+    "CustomerRequest": {
+      "title": "CustomerRequest",
+      "description": "A special trip request from a customer",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "type": { "type": "string", "enum": ["car_only", "domestic_trip", "umrah", "custom"] },
+        "destination": { "type": "string" },
+        "details": { "type": "object" },
+        "status": { "type": "string", "enum": ["new", "contacted", "fulfilled", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "clientPhone", "type", "destination", "status"]
+    }
+  },
+  "firestore": {
+    "/programs/{programId}": {
+      "schema": "Program",
+      "description": "Collection of travel programs"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of customer bookings"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": "Supplier",
+      "description": "Collection of service providers"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Collection of customers"
+    },
+    "/special_requests/{requestId}": {
+      "schema": "CustomerRequest",
+      "description": "Collection of special customer requests"
+    }
+  }
+}

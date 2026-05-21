@@ -1,0 +1,8 @@
+{
+  "name": "Buto Trips",
+  "description": "A high-end travel management dashboard for Umrah, domestic tours, and limousine services, featuring the Radiant Oasis design system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
