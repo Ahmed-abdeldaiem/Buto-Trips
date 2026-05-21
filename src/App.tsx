@@ -20,7 +20,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { Loader2 } from "lucide-react";
 import { db, auth, handleFirestoreError, OperationType } from "./lib/firebase";
 import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
-import { onAuthStateChanged, User } from "firebase/auth";
+import { getRedirectResult, onAuthStateChanged, User } from "firebase/auth";
+import { PENDING_TRAVELER_GOOGLE_KEY } from "./lib/googleSignIn";
 
 import Portal from "./components/Portal";
 import TravelerApp from "./components/TravelerApp";
@@ -45,6 +46,19 @@ export default function App() {
   };
 
   useEffect(() => {
+    void getRedirectResult(auth)
+      .then((result) => {
+        if (!result?.user) return;
+        if (sessionStorage.getItem(PENDING_TRAVELER_GOOGLE_KEY) === "1") {
+          sessionStorage.removeItem(PENDING_TRAVELER_GOOGLE_KEY);
+          localStorage.setItem("travelerMode", "true");
+          setIsTravelerMode(true);
+        }
+      })
+      .catch(() => {
+        /* لا يوجد redirect معلّق — طبيعي */
+      });
+
     const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       if (!currentUser) {

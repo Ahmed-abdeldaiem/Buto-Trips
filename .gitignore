@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Firebase web config (contains API key; use VITE_FIREBASE_* in .env.local instead)
+firebase-applet-config.json

@@ -16,7 +16,11 @@ import {
   CheckCircle2
 } from "lucide-react";
 import { auth } from "../lib/firebase";
-import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import {
+  firebaseAuthErrorMessage,
+  PENDING_TRAVELER_GOOGLE_KEY,
+  signInWithGoogle,
+} from "../lib/googleSignIn";
 
 const APP_LOGO = "https://lh3.googleusercontent.com/d/1a1msJfh0DeXnf-ypEbmULIi4W_kcJo0I";
 
@@ -43,19 +47,17 @@ export default function TravelerAuth({ onSuccess, onBack }: TravelerAuthProps) {
     setGoogleError(null);
     setLoading(true);
     try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      handleAuthSuccess();
-    } catch (err: unknown) {
-      console.error(err);
-      const code = err && typeof err === "object" && "code" in err ? String((err as { code?: string }).code) : "";
-      if (code === "auth/popup-closed-by-user") {
-        setGoogleError("تم إغلاق نافذة جوجل قبل إكمال الدخول.");
-      } else if (code === "auth/popup-blocked") {
-        setGoogleError("المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبقة لهذا الموقع وحاول مرة أخرى.");
-      } else {
-        setGoogleError("تعذر تسجيل الدخول بجوجل. تحقق من إعدادات Firebase (تفعيل Google) والكونسول.");
+      sessionStorage.setItem(PENDING_TRAVELER_GOOGLE_KEY, "1");
+      const outcome = await signInWithGoogle(auth);
+      if (outcome === "signed-in") {
+        sessionStorage.removeItem(PENDING_TRAVELER_GOOGLE_KEY);
+        handleAuthSuccess();
       }
+      /* redirect: تبقى العلامة حتى يعالجها App بعد العودة من جوجل */
+    } catch (err: unknown) {
+      sessionStorage.removeItem(PENDING_TRAVELER_GOOGLE_KEY);
+      console.error(err);
+      setGoogleError(firebaseAuthErrorMessage(err));
     } finally {
       setLoading(false);
     }

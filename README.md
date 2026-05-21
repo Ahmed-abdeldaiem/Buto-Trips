@@ -15,6 +15,7 @@ View your app in AI Studio: https://ai.studio/apps/98050356-ca98-451c-97fa-caace
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Copy [.env.example](.env.example) to `.env.local` and set `GEMINI_API_KEY`.
+3. Add Firebase web config to `.env.local` as `VITE_FIREBASE_*` variables (see `firebase-applet-config.example.json`). Do not commit real keys; `firebase-applet-config.json` is gitignored.
+4. Run the app:
    `npm run dev`

@@ -1,5 +1,5 @@
 import { auth } from "../lib/firebase";
-import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { firebaseAuthErrorMessage, signInWithGoogle } from "../lib/googleSignIn";
 import { LogIn, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { motion } from "motion/react";
@@ -12,11 +12,10 @@ export default function Login() {
     setLoading(true);
     setError(null);
     try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-    } catch (err: any) {
+      await signInWithGoogle(auth);
+    } catch (err: unknown) {
       console.error(err);
-      setError("فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.");
+      setError(firebaseAuthErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -49,6 +48,7 @@ export default function Login() {
         )}
 
         <button
+          type="button"
           onClick={handleLogin}
           disabled={loading}
           className="w-full bg-on-surface text-white py-6 rounded-[2rem] font-black text-xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-4 disabled:opacity-50"
